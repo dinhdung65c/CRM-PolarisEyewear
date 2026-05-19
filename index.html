@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polaris Eyewear CRM — Quiet Luxury Back-end Demonstration</title>
+  <!-- SEO & Brand Meta -->
+  <meta name="description" content="Hệ thống CRM quản lý khách hàng xa xỉ Polaris Eyewear - Bản thử nghiệm thiết kế và bảo mật dữ liệu.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- GLOBAL CUSTOM TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- 1. AUTHENTICATION SIMULATOR PAGE (Full Screen Cover) -->
+  <div id="auth-simulator-container" style="display: none;">
+    <div class="auth-split-left">
+      <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=1200&auto=format&fit=crop" alt="Vintage 18k Solid Gold Eyewear" class="auth-bg-img">
+      <div class="auth-left-content">
+        <div class="auth-left-brand">Polaris Eyewear</div>
+        <div class="auth-left-tagline">Tài sản khách hàng - Bảo mật tối cao</div>
+      </div>
+    </div>
+    <div class="auth-split-right">
+      
+      <!-- SignIn View -->
+      <div class="auth-card" id="auth-view-signin">
+        <div class="auth-header">
+          <span class="luxury-label-eyebrow">Hệ thống CRM Siêu sang</span>
+          <h2 class="luxury-title-prestige">Đăng nhập</h2>
+          <p class="body-sm">Vui lòng nhập tài khoản công ty được cấp hoặc tiếp tục bằng Google.</p>
+        </div>
+        <div class="auth-form-wrapper">
+          <div class="form-group">
+            <label class="form-label" for="signin-email">Email công ty</label>
+            <input type="email" id="signin-email" class="form-input" placeholder="nhanvien@polariceyewear.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signin-password">Mật khẩu</label>
+            <input type="password" id="signin-password" class="form-input" placeholder="••••••••">
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-do-signin" style="justify-content: center; width: 100%;">Đăng nhập</button>
+        </div>
+        <div class="auth-divider">HOẶC ĐĂNG NHẬP NHANH</div>
+        <button type="button" class="btn btn-ghost" id="btn-signin-google" style="justify-content: center; width: 100%; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+          </svg>
+          Đăng nhập bằng Google
+        </button>
+        <div class="auth-footer-links">
+          <a href="#" class="body-sm" style="color: var(--polaris-gold);" id="link-goto-signup">Đăng ký tài khoản mới</a>
+          <a href="#" class="body-sm" id="btn-forgot-password">Quên mật khẩu?</a>
+        </div>
+      </div>
+
+      <!-- Signup View -->
+      <div class="auth-card" id="auth-view-signup" style="display: none;">
+        <div class="auth-header">
+          <span class="luxury-label-eyebrow">Hệ thống CRM Siêu sang</span>
+          <h2 class="luxury-title-prestige">Đăng ký</h2>
+          <p class="body-sm">Đăng ký tài khoản tự động bằng email công ty.</p>
+        </div>
+        <div class="auth-alert">
+          <strong>Thông báo bảo mật:</strong> Mọi tài khoản mới đăng ký sẽ mặc định ở trạng thái Chờ phê duyệt (<code>pending</code>) và chỉ truy cập được dữ liệu khi có sự kích hoạt trực tiếp từ Quản trị viên (Admin).
+        </div>
+        <div class="auth-form-wrapper">
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Họ và tên</label>
+            <input type="text" id="signup-name" class="form-input" placeholder="Nguyễn Văn A">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email công ty</label>
+            <input type="email" id="signup-email" class="form-input" placeholder="nhanvien@polariceyewear.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Mật khẩu</label>
+            <input type="password" id="signup-password" class="form-input" placeholder="Tối thiểu 6 ký tự">
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-do-signup" style="justify-content: center; width: 100%;">Tạo tài khoản</button>
+        </div>
+        <div class="auth-footer-links" style="justify-content: center;">
+          <a href="#" class="body-sm" style="color: var(--polaris-gold);" id="link-goto-signin">Quay lại Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APPLICATION CONTAINER -->
+  <div id="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo-text">Polaris CRM</span>
+        <span class="sidebar-logo-sub">Luxury Back-end</span>
+      </div>
+      
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item active" data-target="dashboard">
+          <a>
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Tổng quan
+          </a>
+        </li>
+        <li class="sidebar-nav-item" data-target="kanban">
+          <a>
+            <svg viewBox="0 0 24 24"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18"/></svg>
+            Cơ hội (Kanban)
+          </a>
+        </li>
+        <li class="sidebar-nav-item" data-target="clients">
+          <a>
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Khách hàng
+          </a>
+        </li>
+        <li class="sidebar-nav-item" data-target="tasks">
+          <a>
+            <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Công việc
+          </a>
+        </li>
+        <li class="sidebar-nav-item" data-target="payments">
+          <a>
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Thanh toán
+          </a>
+        </li>
+        <li class="sidebar-nav-item" id="sidebar-menu-settings" data-target="settings">
+          <a>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Cài đặt & Logs
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-ghost" id="btn-logout" style="width: 100%; border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5);">
+          Đăng xuất
+        </button>
+      </div>
+    </aside>
+    
+    <!-- Main Content Panel -->
+    <div id="content-stage">
+      
+      <!-- Top Sticky Header -->
+      <header id="header">
+        <div class="header-title-bar">
+          <span class="luxury-label-eyebrow" id="header-view-title-tag">Hồ sơ khách hàng</span>
+          <h1 class="luxury-title-section" id="header-view-title">Hệ thống Polaris CRM</h1>
+        </div>
+        <div class="header-user-menu" id="header-user-trigger" style="cursor: pointer;">
+          <div class="header-user-info">
+            <span class="header-user-name" id="current-user-name">Nguyễn Minh Tuấn</span>
+            <span class="badge badge-admin" id="current-user-badge">ADMIN</span>
+          </div>
+          <div class="header-avatar" id="current-user-avatar">MT</div>
+        </div>
+      </header>
+      
+      <!-- Dynamic Main Content Wrapper -->
+      <main id="main-content">
+        
+        <!-- PENDING/INACTIVE BLOCKED SCREEN -->
+        <div id="pending-lock-screen" style="display: none;">
+          <div class="lock-card luxury-vitrine-panel">
+            <div class="lock-icon-wrapper">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="luxury-title-prestige">Tài khoản Chờ phê duyệt</h3>
+            <p class="body-md">Hồ sơ của bạn đã được khởi tạo thành công trên cơ sở dữ liệu Supabase, tuy nhiên trạng thái của bạn hiện là <code>pending</code>.</p>
+            <p class="body-sm">Vui lòng liên hệ với Quản trị viên hệ thống (Admin) để duyệt kích hoạt sang <code>active</code> trước khi truy cập dữ liệu kinh doanh của công ty.</p>
+            <div class="auth-alert" style="width: 100%; background: rgba(184, 149, 42, 0.05); text-align: left;">
+              💡 <strong>Mẹo thử nghiệm:</strong> Sử dụng thanh <strong>"Đổi vai trò"</strong> giả lập bên dưới góc phải, click chọn <strong>"Admin"</strong>, truy cập tab <strong>Cài đặt & Logs</strong> để kích hoạt tài khoản của bạn, sau đó chuyển ngược lại để xem thành quả!
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: DASHBOARD VIEW -->
+        <div id="view-dashboard" class="page-container">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Hôm nay</span>
+              <h2 class="luxury-title-prestige" id="dashboard-welcome-message">Chào buổi sáng, Minh Tuấn</h2>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary" onclick="window.app.switchTab('kanban')">Xem phễu cơ hội</button>
+            </div>
+          </div>
+          
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Tổng khách hàng</span>
+              <span class="kpi-value" id="kpi-total-leads">--</span>
+            </div>
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Cơ hội bán hàng đang mở</span>
+              <span class="kpi-value" id="kpi-active-leads">--</span>
+            </div>
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Doanh thu dự kiến</span>
+              <span class="kpi-value kpi-value-gold" id="kpi-pipeline-value">-- ₫</span>
+            </div>
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Doanh thu thực thu</span>
+              <span class="kpi-value kpi-value-gold" style="color: var(--success-text);" id="kpi-actual-revenue">-- ₫</span>
+            </div>
+          </div>
+          
+          <!-- Split layout for Charts -->
+          <div class="split-grid-73">
+            <div class="card luxury-vitrine-panel">
+              <span class="luxury-label-eyebrow">Doanh thu & Cơ hội</span>
+              <h3 class="luxury-title-section">Xu hướng bán hàng 30 ngày qua</h3>
+              <div class="chart-container">
+                <svg class="svg-chart" viewBox="0 0 600 200">
+                  <!-- Grid Lines -->
+                  <line x1="50" y1="20" x2="550" y2="20" stroke="rgba(26,24,20,0.04)" stroke-width="1"/>
+                  <line x1="50" y1="80" x2="550" y2="80" stroke="rgba(26,24,20,0.04)" stroke-width="1"/>
+                  <line x1="50" y1="140" x2="550" y2="140" stroke="rgba(26,24,20,0.04)" stroke-width="1"/>
+                  <line x1="50" y1="180" x2="550" y2="180" stroke="rgba(26,24,20,0.1)" stroke-width="1.5"/>
+                  
+                  <!-- Area Fill for revenue -->
+                  <path d="M50 180 L 150 140 L 250 150 L 350 90 L 450 70 L 550 40 L 550 180 Z" fill="rgba(184, 149, 42, 0.05)" />
+                  <!-- Trend line for Revenue (Gold) -->
+                  <path d="M50 180 Q 150 140 250 150 T 350 90 T 450 70 T 550 40" fill="none" stroke="var(--polaris-gold)" stroke-width="2.5" />
+                  
+                  <!-- Trend line for Leads (Black) -->
+                  <path d="M50 160 Q 150 120 250 110 T 350 80 T 450 60 T 550 30" fill="none" stroke="var(--ink-black)" stroke-width="1.5" stroke-dasharray="4,4" />
+                  
+                  <!-- Dots -->
+                  <circle cx="550" cy="40" r="4" fill="var(--polaris-gold)"/>
+                  <circle cx="550" cy="30" r="3" fill="var(--ink-black)"/>
+                </svg>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><span class="legend-color" style="background: var(--polaris-gold);"></span> Doanh số (Vàng 18k)</div>
+                <div class="legend-item"><span class="legend-color" style="background: var(--ink-black); border: 1px dashed rgba(255,255,255,0.2);"></span> Số lượng Lead (Mực Đen)</div>
+              </div>
+            </div>
+            
+            <div class="card luxury-vitrine-panel">
+              <span class="luxury-label-eyebrow">Tỷ lệ cơ hội</span>
+              <h3 class="luxury-title-section">Phân bổ Khách hàng</h3>
+              <div class="chart-container" style="height: 200px;">
+                <svg viewBox="0 0 100 100" width="120" height="120">
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--segment-retail-bg)" stroke-width="14" />
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--segment-vip-bg)" stroke-width="14" stroke-dasharray="251.2" stroke-dashoffset="80" transform="rotate(-90 50 50)" />
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--segment-agency-bg)" stroke-width="14" stroke-dasharray="251.2" stroke-dashoffset="190" transform="rotate(30 50 50)" />
+                </svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                  <span class="badge badge-admin">Khách VIP</span>
+                  <strong id="dashboard-count-vip">--</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                  <span class="badge badge-leader">Đại lý sỉ</span>
+                  <strong id="dashboard-count-agency">--</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                  <span class="badge badge-sales">Khách lẻ</span>
+                  <strong id="dashboard-count-retail">--</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tasks & Sales Leaderboard -->
+          <div class="split-grid-11">
+            <div class="card luxury-vitrine-panel">
+              <span class="luxury-label-eyebrow">Khẩn cấp</span>
+              <h3 class="luxury-title-section">Công việc hôm nay</h3>
+              <div id="dashboard-tasks-list" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Tasks loaded via JS -->
+              </div>
+              <button class="btn btn-ghost" style="width: 100%; border-color: transparent;" onclick="window.app.switchTab('tasks')">Xem toàn bộ công việc →</button>
+            </div>
+            
+            <div class="card luxury-vitrine-panel" id="dashboard-leaderboard-card">
+              <span class="luxury-label-eyebrow">Thành tích</span>
+              <h3 class="luxury-title-section">Bảng xếp hạng Doanh số</h3>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 10px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: var(--polaris-gold);">#1</span>
+                    <div class="table-avatar">TH</div>
+                    <div style="display: flex; flex-direction: column;">
+                      <strong class="body-md" style="font-size: 14px; font-weight: 400;">Trần Thanh Hà</strong>
+                      <span class="body-sm" style="font-size: 11px;">Trưởng nhóm Hà Nội</span>
+                    </div>
+                  </div>
+                  <span class="table-currency" style="font-size: 15px;">845.000.000 ₫</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: rgba(26,24,20,0.4);">#2</span>
+                    <div class="table-avatar" style="background-color: var(--segment-agency-bg); color: var(--segment-agency-text);">PL</div>
+                    <div style="display: flex; flex-direction: column;">
+                      <strong class="body-md" style="font-size: 14px; font-weight: 400;">Lê Phương Linh</strong>
+                      <span class="body-sm" style="font-size: 11px;">Nhân viên Kinh doanh</span>
+                    </div>
+                  </div>
+                  <span class="table-currency" style="font-size: 15px;">512.000.000 ₫</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 5px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: rgba(26,24,20,0.4);">#3</span>
+                    <div class="table-avatar" style="background-color: var(--segment-retail-bg); color: var(--segment-retail-text);">HN</div>
+                    <div style="display: flex; flex-direction: column;">
+                      <strong class="body-md" style="font-size: 14px; font-weight: 400;">Nguyễn Hoàng Nam</strong>
+                      <span class="body-sm" style="font-size: 11px;">Nhân viên Kinh doanh</span>
+                    </div>
+                  </div>
+                  <span class="table-currency" style="font-size: 15px;">125.000.000 ₫</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: KANBAN BOARD VIEW -->
+        <div id="view-kanban" class="page-container" style="display: none;">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Phễu bán hàng</span>
+              <h2 class="luxury-title-prestige">Cơ hội Bán hàng</h2>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary" id="btn-add-opportunity">+ Thêm cơ hội mới</button>
+            </div>
+          </div>
+          
+          <div class="toolbar-row luxury-vitrine-panel" style="padding: 16px 24px;">
+            <div class="toolbar-filters">
+              <div class="search-input-wrapper">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="kanban-search" class="form-input search-input" placeholder="Tìm tên khách hàng...">
+              </div>
+              <select id="kanban-filter-segment" class="form-select" style="max-width: 220px;">
+                <option value="ALL">Tất cả Phân khúc</option>
+                <option value="VIP">Khách hàng VIP</option>
+                <option value="AGENCY">Đại lý bán sỉ</option>
+                <option value="RETAIL">Khách mua lẻ</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Columns -->
+          <div class="kanban-board">
+            <div class="kanban-column" id="col-new" data-stage="1">
+              <div class="kanban-column-header">
+                <span class="kanban-column-title">1. Mới</span>
+                <span class="kanban-column-stats" id="stats-col-new">0 cơ hội · 0 ₫</span>
+              </div>
+              <div class="kanban-cards-wrapper"></div>
+            </div>
+            
+            <div class="kanban-column" id="col-consulting" data-stage="2">
+              <div class="kanban-column-header">
+                <span class="kanban-column-title">2. Đang tư vấn</span>
+                <span class="kanban-column-stats" id="stats-col-consulting">0 cơ hội · 0 ₫</span>
+              </div>
+              <div class="kanban-cards-wrapper"></div>
+            </div>
+            
+            <div class="kanban-column" id="col-offered" data-stage="3">
+              <div class="kanban-column-header">
+                <span class="kanban-column-title">3. Đã báo giá</span>
+                <span class="kanban-column-stats" id="stats-col-offered">0 cơ hội · 0 ₫</span>
+              </div>
+              <div class="kanban-cards-wrapper"></div>
+            </div>
+            
+            <div class="kanban-column" id="col-closing" data-stage="4">
+              <div class="kanban-column-header">
+                <span class="kanban-column-title">4. Sắp chốt</span>
+                <span class="kanban-column-stats" id="stats-col-closing">0 cơ hội · 0 ₫</span>
+              </div>
+              <div class="kanban-cards-wrapper"></div>
+            </div>
+            
+            <div class="kanban-column" id="col-won" data-stage="5">
+              <div class="kanban-column-header">
+                <span class="kanban-column-title" style="color: var(--success-text);">5. Thành công ✓</span>
+                <span class="kanban-column-stats" id="stats-col-won">0 cơ hội · 0 ₫</span>
+              </div>
+              <div class="kanban-cards-wrapper"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: CLIENTS LIST VIEW -->
+        <div id="view-clients" class="page-container" style="display: none;">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Dữ liệu Công ty</span>
+              <h2 class="luxury-title-prestige">Danh sách Khách hàng</h2>
+            </div>
+            <div class="page-header-actions" style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary" id="btn-import-csv">Nhập CSV</button>
+              <button class="btn btn-secondary" id="btn-export-csv">Xuất CSV</button>
+              <button class="btn btn-primary" id="btn-add-client">+ Thêm khách hàng</button>
+            </div>
+          </div>
+          
+          <div class="toolbar-row luxury-vitrine-panel" style="padding: 16px 24px;">
+            <div class="toolbar-filters">
+              <div class="search-input-wrapper">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="clients-search" class="form-input search-input" placeholder="Tìm theo tên, số điện thoại, kính quan tâm...">
+              </div>
+              <select id="clients-filter-segment" class="form-select" style="max-width: 220px;">
+                <option value="ALL">Tất cả Phân khúc</option>
+                <option value="VIP">Khách VIP (Vàng đúc)</option>
+                <option value="AGENCY">Đại lý (Sỉ)</option>
+                <option value="RETAIL">Khách mua lẻ</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="table-wrapper luxury-vitrine-panel">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Họ tên</th>
+                  <th>Số điện thoại</th>
+                  <th>Phân khúc</th>
+                  <th>Kính quan tâm</th>
+                  <th>Doanh số dự kiến</th>
+                  <th>Người phụ trách</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="clients-table-body">
+                <!-- Clients loaded via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: TASKS VIEW -->
+        <div id="view-tasks" class="page-container" style="display: none;">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Nhắc hẹn & Chăm sóc</span>
+              <h2 class="luxury-title-prestige">Danh sách Công việc</h2>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary" id="btn-add-task">+ Tạo công việc mới</button>
+            </div>
+          </div>
+          
+          <div class="tab-pills-row" id="tasks-time-filters">
+            <button class="tab-pill active" data-filter="TODAY">Hôm nay</button>
+            <button class="tab-pill" data-filter="UPCOMING">Sắp tới</button>
+            <button class="tab-pill" data-filter="OVERDUE">Quá hạn</button>
+            <button class="tab-pill" data-filter="COMPLETED">Đã hoàn thành</button>
+          </div>
+          
+          <div class="tasks-list luxury-vitrine-panel" id="tasks-page-list">
+            <!-- Tasks loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB: PAYMENTS VIEW -->
+        <div id="view-payments" class="page-container" style="display: none;">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Tài chính & Giao dịch</span>
+              <h2 class="luxury-title-prestige">Thanh toán & Doanh thu</h2>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-primary" id="btn-log-payment">+ Ghi nhận thanh toán</button>
+            </div>
+          </div>
+          
+          <div class="kpi-grid">
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Tổng doanh thu thực thu</span>
+              <span class="kpi-value" style="color: var(--success-text);" id="pm-total-paid">0 ₫</span>
+            </div>
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Dư nợ còn lại (Pending)</span>
+              <span class="kpi-value" style="color: var(--ink-black);" id="pm-total-pending">0 ₫</span>
+            </div>
+            <div class="kpi-card luxury-vitrine-panel">
+              <span class="kpi-label">Tổng dự kiến (Pipeline)</span>
+              <span class="kpi-value kpi-value-gold" id="pm-total-pipeline">0 ₫</span>
+            </div>
+          </div>
+          
+          <div class="table-wrapper luxury-vitrine-panel">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Khách hàng</th>
+                  <th>Phân khúc</th>
+                  <th>Hình thức</th>
+                  <th>Số tiền</th>
+                  <th>Người thu</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="payments-table-body">
+                <!-- Loaded via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS & LOGS VIEW -->
+        <div id="view-settings" class="page-container" style="display: none;">
+          <div class="page-header">
+            <div class="page-header-titles">
+              <span class="luxury-label-eyebrow">Quản trị tối cao</span>
+              <h2 class="luxury-title-prestige">Cài đặt Hệ thống & Audit Logs</h2>
+            </div>
+          </div>
+          
+          <div class="settings-layout">
+            <ul class="settings-menu">
+              <li class="settings-menu-item active" data-settings-target="staff">Người dùng & Phê duyệt</li>
+              <li class="settings-menu-item" data-settings-target="logs">Nhật ký Audit Logs</li>
+            </ul>
+            
+            <div class="settings-content-wrapper">
+              
+              <!-- Subview: Staff Management -->
+              <div class="settings-panel" id="settings-panel-staff">
+                <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                  <h3 class="luxury-title-section">Duyệt Đăng ký Mới (Pending Users)</h3>
+                  <span class="luxury-label-eyebrow" id="pending-users-count" style="color: var(--warning-text); letter-spacing: 0.1em;">0 tài khoản chờ</span>
+                </div>
+                
+                <div class="table-wrapper luxury-vitrine-panel" style="border-color: rgba(184, 149, 42, 0.25);">
+                  <table class="luxury-table">
+                    <thead>
+                      <tr>
+                        <th>Họ tên</th>
+                        <th>Email đăng ký</th>
+                        <th>Thời gian</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settings-pending-table-body">
+                      <!-- Loaded via JS -->
+                    </tbody>
+                  </table>
+                </div>
+                
+                <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-top: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
+                  <h3 class="luxury-title-section">Quản lý Phân quyền Nhân viên (Active Users)</h3>
+                  <button class="btn btn-primary" id="btn-add-staff-manually" style="font-size: 10px;">+ Thêm nhân viên</button>
+                </div>
+                
+                <div class="table-wrapper luxury-vitrine-panel">
+                  <table class="luxury-table">
+                    <thead>
+                      <tr>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Vai trò (Role)</th>
+                        <th>Nhóm (Team)</th>
+                        <th>Truy cập</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settings-active-table-body">
+                      <!-- Loaded via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+              <!-- Subview: Audit Logs -->
+              <div class="settings-panel" id="settings-panel-logs" style="display: none;">
+                <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                  <h3 class="luxury-title-section">Hồ sơ Audit Trail hệ thống (activity_logs)</h3>
+                  <button class="btn btn-ghost" id="btn-clear-logs" style="font-size: 10px;">Xóa lịch sử ảo</button>
+                </div>
+                <p class="body-sm" style="margin-top: -8px;">Trigger cơ sở dữ liệu Supabase tự động ghi nhận mọi sự kiện thao tác CRUD của bạn bên dưới thời gian thực.</p>
+                
+                <div class="table-wrapper luxury-vitrine-panel">
+                  <table class="luxury-table" style="font-size: 12px;">
+                    <thead>
+                      <tr>
+                        <th>Thời gian</th>
+                        <th>Người thực hiện</th>
+                        <th>Vai trò</th>
+                        <th>Sự kiện (Event)</th>
+                        <th>Bảng nghiệp vụ</th>
+                        <th>Mô tả chi tiết</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settings-logs-table-body">
+                      <!-- Loaded via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+      </main>
+      
+    </div>
+  </div>
+
+  <!-- 3. GLOBAL GLASSMORPHISM MODAL DIALOG -->
+  <div class="modal-overlay" id="global-modal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 class="luxury-title-section" id="modal-title">Thêm cơ hội mới</h3>
+        <button class="modal-close-btn" id="btn-close-modal">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      
+      <div id="modal-form-content">
+        <!-- Forms dynamically injected by JS depending on action -->
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel-modal">Hủy</button>
+        <button class="btn btn-primary" id="btn-submit-modal">Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. FLOATING ROLE SIMULATOR BAR -->
+  <div id="role-simulator-panel">
+    <div class="sim-label">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Đổi vai trò RLS
+    </div>
+    <div class="sim-buttons">
+      <button type="button" class="sim-btn active" data-role="ADMIN" data-user-id="user-tuan">Admin</button>
+      <button type="button" class="sim-btn" data-role="LEADER" data-user-id="user-ha">Leader</button>
+      <button type="button" class="sim-btn" data-role="SALES" data-user-id="user-linh">Sales (Linh)</button>
+      <button type="button" class="sim-btn" data-role="PENDING" data-user-id="">Pending User</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
